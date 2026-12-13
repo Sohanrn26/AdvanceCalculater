@@ -11,6 +11,13 @@ from AdvanceCalculater import (
 
 app = Flask(__name__)
 
+# Kubernetes health-check endpoint.
+# Kubernetes can call this URL to check whether the Flask app is responding.
+@app.route("/health", methods=["GET"])
+def health():
+    return {"status": "healthy"}, 200
+
+
 HTML = """
 <!DOCTYPE html>
 <html>
