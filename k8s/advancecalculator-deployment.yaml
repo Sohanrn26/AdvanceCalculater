@@ -3,23 +3,47 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: advancecalculator-deployment
+
 spec:
   replicas: 3
+
   selector:
     matchLabels:
       app: advancecalculator
+
   template:
     metadata:
       labels:
         app: advancecalculator
+
     spec:
       containers:
         - name: advancecalculator
-          image: sohann26/sohanhub:11
+          image: sohann26/sohanhub:__IMAGE_TAG__
           imagePullPolicy: Always
+
           ports:
             - containerPort: 5000
 
+          # Liveness Probe
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+
+          # Readiness Probe
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            failureThreshold: 3
+
+          # Existing ConfigMap and Secret
           envFrom:
             - configMapRef:
                 name: advancecalculator-config
