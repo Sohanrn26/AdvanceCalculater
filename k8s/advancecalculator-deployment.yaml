@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: advancecalculator-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: advancecalculator
+  template:
+    metadata:
+      labels:
+        app: advancecalculator
+    spec:
+      containers:
+        - name: advancecalculator
+          image: sohann26/sohanhub:11
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+
+          envFrom:
+            - configMapRef:
+                name: advancecalculator-config
+
+            - secretRef:
+                name: advancecalculator-secret
